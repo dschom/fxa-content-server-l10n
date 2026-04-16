@@ -79,6 +79,18 @@ recovery-key-pdf-support = Learn more about your account recovery key
 # Error message displayed in an alert bar if the PDF download failed.
 recovery-key-pdf-download-error = Sorry, there was a problem downloading your account recovery key.
 
+## ButtonPasskeySignin
+
+button-passkey-signin = Sign in with passkey
+
+# This is a loading state indicating that we are waiting for the user to
+# interact with their authenticator to approve the sign-in. They should see a
+# device prompt/pop-up with authentication options (or message indicating that
+# no passkeys are available).
+button-passkey-signin-loading = Securely signing in…
+
+##
+
 ## ChooseNewsletters component
 ## Checklist of newsletters that the user can choose to sign up to
 
@@ -94,6 +106,15 @@ choose-newsletters-option-test-pilot =
 # "Action alerts" can be interpreted as "Calls to action"
 choose-newsletters-option-reclaim-the-internet =
   .label = Action alerts to reclaim the internet
+
+## Dark mode toggle
+
+dark-mode-toggle-light = Light
+dark-mode-toggle-dark = Dark
+dark-mode-toggle-system = System
+dark-mode-toggle-label = Toggle theme
+
+##
 
 ## Tooltip notifications for actions performed on account recovery keys or one-time use codes
 
@@ -286,6 +307,16 @@ info-icon-aria-label =
 usa-flag-icon-aria-label =
     .aria-label = United States Flag
 
+# Used for loading arrow icon
+icon-loading-arrow-aria-label =
+    .aria-label = Loading
+
+# Used for passkey icon
+icon-passkey-aria-label =
+    .aria-label = Passkey
+
+##
+
 ## Images - these are all aria labels used for illustrations
 ## Aria labels are used as alternate text that can be read aloud by screen readers.
 
@@ -324,6 +355,9 @@ sync-clouds-image-aria-label =
   .aria-label = Clouds with a sync icon
 confetti-falling-image-aria-label =
   .aria-label = Animated falling confetti
+# In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
+vpn-welcome-image-aria-label =
+  .aria-label = { -brand-firefox } window with a circular badge showing a green checkmark and “VPN,” showing the VPN is active.
 
 ## InlineRecoveryKeySetupCreate component
 ## Users see this view when we prompt them to generate an account recovery key
@@ -427,6 +461,17 @@ password-strength-inline-confirmed-must-match = Confirmation matches the new pas
 password-strength-inline-passwords-match = Passwords match
 
 ##
+
+## PromoQrMobile component
+## Promotional aside encouraging users to download the Firefox mobile app via QR code.
+
+# "Your phone. Your rules." refers to the user being able to control what browser they use on their own phone.
+promo-qr-mobile-heading = Your phone. Your rules.
+# Appears next to a QR code that a user can scan to download the Firefox mobile app
+promo-qr-mobile-description = Scan to get the app
+# Note that for RTL languages, this should be translated as "the lower-left corner of your screen," instead of "the lower-right corner."
+promo-qr-mobile-qr-alt =
+  .alt = QR code to download the { -brand-firefox } mobile app. Position your phone’s camera on the lower-right corner of your screen to scan it.
 
 ## Notification Promo Banner component
 account-recovery-notification-cta = Create
@@ -1219,7 +1264,7 @@ security-password =
 # Variables:
 #   $date (String) - a localized date and time string
 security-password-created-date = Created { $date }
-security-not-set = Not Set
+security-not-set = Not set
 security-action-create = Create
 security-set-password = Set a password to sync and use certain account security features.
 
@@ -1270,6 +1315,26 @@ tfa-row-backup-phone-description-v2 = This is the easiest recovery method if you
 # with SMS-based two-factor authentication.
 tfa-row-backup-phone-sim-swap-risk-link = Learn about SIM swap risk
 
+# This is a string that shows when the user's passkey was created.
+# Variables:
+#   $createdDate (String) - a localized date string
+passkey-sub-row-created-date = Created: { $createdDate }
+
+# This is a string that shows when the user's passkey was last used.
+# Variables:
+#   $lastUsedDate (String) - a localized date string
+passkey-sub-row-last-used-date = Last used: { $lastUsedDate }
+
+passkey-sub-row-delete-title = Delete passkey
+passkey-delete-modal-heading = Delete your passkey?
+passkey-delete-modal-content = This passkey will be removed from your account. You’ll need to sign in using a different way.
+passkey-delete-modal-cancel-button = Cancel
+passkey-delete-modal-confirm-button = Delete passkey
+passkey-delete-success = Passkey deleted
+passkey-delete-error = There was a problem deleting your passkey. Try again in a few minutes.
+
+##
+
 ## Switch component
 
 # Used as "title" attribute when the switch is "on" and interaction turns the switch to "off"
@@ -1288,11 +1353,32 @@ row-defaults-action-change = Change
 row-defaults-action-disable = Disable
 row-defaults-status = None
 
+## UnitRowPasskey
+
+passkey-row-header = Passkeys
+passkey-row-enabled = Enabled
+passkey-row-not-set = Not set
+passkey-row-action-create = Create
+passkey-row-description = Make sign in easier and more secure by using your phone or other supported device to get into your account.
+# External link to a support article about passkeys.
+passkey-row-info-link-2 = Learn more
+# Shown as a warning banner when the user has registered the maximum number of passkeys.
+# Variables:
+#   $count (Number) - the maximum number of passkeys allowed (defaults to 10 allowed)
+passkey-row-max-limit-banner =
+    { $count ->
+       *[other] You’ve used all { $count } passkeys. Delete a passkey to create a new one.
+    }
+# Tooltip shown on the disabled Create button when the passkey limit is reached
+passkey-row-max-limit-disabled-reason = You’ve reached the maximum number of passkeys.
+
+##
+
 ## Account recovery key sub-section on main Settings page
 
 rk-header-1 = Account recovery key
 rk-enabled = Enabled
-rk-not-set = Not Set
+rk-not-set = Not set
 rk-action-create = Create
 # Button to delete the existing account recovery key and create a new one
 rk-action-change-button = Change
@@ -1440,6 +1526,12 @@ auth-error-215 = Recovery phone number does not exist
 auth-error-216 = Text message limit reached
 auth-error-218 = Unable to remove recovery phone, missing backup authentication codes.
 auth-error-219 = This phone number has been registered with too many accounts. Please try a different number.
+auth-error-224 = Passkey not found
+auth-error-225 = Passkey already registered
+auth-error-226 = Passkey limit reached
+auth-error-227 = Passkey authentication failed
+auth-error-228 = Passkey registration failed
+auth-error-238 = Passkey challenge failed
 auth-error-999 = Unexpected error
 auth-error-1001 = Login attempt cancelled
 auth-error-1002 = Session expired. Sign in to continue.
@@ -1466,6 +1558,58 @@ auth-error-1067 = Mistyped email?
 recovery-phone-number-ending-digits = Number ending in { $lastFourPhoneNumber }
 
 oauth-error-1000 = Something went wrong. Please close this tab and try again.
+
+## Passkey error messages
+## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
+
+# Registration errors
+
+# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
+passkey-registration-error-not-allowed = Passkey setup failed or is unavailable. Try again or choose another method.
+
+# The ceremony timed out before the user responded
+passkey-registration-error-timeout = Passkey setup was canceled. Try again.
+
+# Browser or platform does not support passkeys or the requested options (e.g., UV, discoverable credential)
+passkey-registration-error-not-supported = Passkeys aren’t supported here. Try another method or device.
+
+# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
+passkey-registration-error-security = Passkeys can’t be set up on this page. Use the secure site and try again.
+
+# A credential for this RP already exists on the authenticator (excludeCredentials match)
+passkey-registration-error-invalid-state = This passkey is already registered. Use it to sign in or add a different passkey.
+
+# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
+passkey-registration-error-not-readable = We couldn’t access the authenticator. Try again or choose another method.
+
+# Attestation constraints or device-specific restrictions can't be met
+passkey-registration-error-constraint = Passkey setup isn’t available with this device. Try another method or device.
+
+# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
+passkey-registration-error-unexpected = Passkey setup failed. Try again or choose another method.
+
+# Authentication errors
+
+# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
+passkey-authentication-error-not-allowed = Sign-in with passkey failed or is unavailable. Try again or choose another method.
+
+# The ceremony timed out before the user responded
+passkey-authentication-error-timeout = Passkey request timed out. Please try again.
+
+# Browser or platform does not support passkeys
+passkey-authentication-error-not-supported = Passkeys aren’t supported. Try another method or device.
+
+# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
+passkey-authentication-error-security = Passkeys can’t be used on this page. Check you’re on the correct secure site and try again.
+
+# Unexpected credential state during authentication
+passkey-authentication-error-invalid-state = Something went wrong with your passkey. Try again or use another sign-in method.
+
+# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
+passkey-authentication-error-not-readable = We couldn’t access the authenticator. Try again or use another sign-in method.
+
+# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
+passkey-authentication-error-unexpected = Something went wrong. Try again or choose another sign-in method.
 
 ## Connect Another Device page
 # A user will only see this header if they are signed in. The header will be preceded by a green checkmark (rtl/ltr sensitive)
@@ -1598,13 +1742,13 @@ legal-terms-heading = Terms of Service
 
 ## AuthAllow page - Part of the device pairing flow
 
-pair-auth-allow-heading-text = Did you just sign in to { -product-firefox }?
+pair-auth-allow-heading-text = Did you just sign in to { -brand-firefox }?
 # Submit button to confirm that the user initiated the device pairing
 # and that they approve of the new device being added to their account
 pair-auth-allow-confirm-button = Yes, approve device
 # "If this wasn't you" means "If it wasn't you that just signed in to Firefox"
 # The text with the <link> tags links to a `reset password` page
-pair-auth-allow-refuse-device-link = If this wasn’t you, <link>change your password</link>
+pair-auth-allow-refuse-device-link = If this wasn’t you, <a>change your password</a>
 
 ## PairAuthComplete page - part of the device pairing flow
 
@@ -1646,8 +1790,10 @@ pair-wait-for-supp-heading-text = Approval now required <span>from your other de
 
 ## PairFailure - a view which displays on failure of the device pairing process
 
-pair-failure-header = Pairing not successful
-pair-failure-message = The setup process was terminated.
+# v2: Updated wording to align with the legacy Backbone pair/failure copy.
+pair-failure-header-v2 = Device pairing failed
+pair-failure-message-v2 = The setup couldn’t be completed. Please sign in with your email.
+pair-failure-try-again-link = Try again
 
 ## Pair index page
 
@@ -1668,10 +1814,45 @@ pair-get-started-button = Get started
 # This is the aria label on the QR code image
 pair-qr-code-aria-label = QR code
 
+## Choice screen — "Do you have Firefox for mobile?"
+
+# Subheader shown on the choice screen
+pair-choice-subheader = Sync your { -brand-firefox } experience
+# Description shown on the choice screen
+pair-choice-description = View your saved passwords, tabs, browsing history and more — across all your devices.
+# Legend for the radio button fieldset
+pair-choice-legend = Select an option to continue:
+# Radio option: user already has Firefox for mobile — title
+pair-choice-has-mobile-title = I already have { -brand-firefox } for mobile
+# Radio option: user already has Firefox for mobile — description
+pair-choice-has-mobile-description = Start your sync now if you already have { -brand-firefox } on your mobile device.
+# Radio option: user does not have Firefox for mobile — title
+pair-choice-needs-mobile-title = I don’t have { -brand-firefox } for mobile
+# Radio option: user does not have Firefox for mobile — description
+pair-choice-needs-mobile-description = Download { -brand-firefox } on your mobile device, then start your sync.
+# Continue button on choice screen (disabled until a radio option is selected)
+pair-choice-continue-button = Continue
+# Success banner shown after signing in
+pair-signed-in-successfully = Signed in successfully!
+
+## Download screen — shown after selecting "I don’t have Firefox for mobile"
+
+# Subheader for the download screen
+pair-download-subheader = Download { -brand-firefox } for mobile
+# Description for the download screen
+pair-download-description = To sync { -brand-firefox } on your phone or tablet, you first need to download { -brand-firefox } for mobile. Here's how:
+# Step 1: scan QR code. $stepNumber is the step number (1)
+pair-download-step-scan-qr = <b>Step { $stepNumber }</b>: Download { -brand-firefox } by scanning this QR code with the camera on your mobile device:
+# Step 2: continue to sync. $stepNumber is the step number (2)
+pair-download-step-continue-sync = <b>Step { $stepNumber }</b>: Select "Continue to sync" to sync your { -brand-firefox } experience on your mobile device.
+# Button on the download screen that opens about:preferences for pairing
+pair-continue-to-sync-button = Continue to sync
+
 ## PairSuccess - a view which displays  on successful completion of the device pairing process
 
 pair-success-header-2 = Device connected
 pair-success-message-2 = Pairing was successful.
+pair-success-tab-close-message = This tab will be closed automatically by { -brand-firefox }.
 
 ## SuppAllow page - Part of the device pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -1696,6 +1877,40 @@ pair-wait-for-auth-heading-text = Approval now required <span>from your other de
 pair-unsupported-header = Pair using an app
 pair-unsupported-message = Did you use the system camera? You must pair from within a { -brand-firefox } app.
 
+# Shown as heading when a desktop user visits from a non-Firefox browser
+pair-unsupported-oops-header = Oops! It looks like you’re not using { -brand-firefox }.
+
+# Shown below the heading on desktop non-Firefox, prompting the user to switch browsers
+pair-unsupported-switch-to-firefox = Switch to { -brand-firefox } and open this page to connect another device.
+
+# Shown inline on mobile non-Firefox browsers before the download link
+pair-unsupported-oops-mobile = Oops! It looks like you’re not using { -brand-firefox }.
+
+# v2: Heading for the mobile instructional message, shown on all mobile devices
+# (Firefox and non-Firefox) when the URL is NOT a system camera pair URL.
+# Aligned with legacy Backbone copy (see templates/partial/unsupported-pair.mustache).
+pair-unsupported-connecting-mobile-header-v2 = Connecting your mobile device with your Mozilla account
+
+# v2: Instructions shown below the mobile heading. `<b>` wraps the firefox.com/pair
+# URL so the domain does not wrap to a new line on narrow screens.
+pair-unsupported-connecting-mobile-instructions-v2 = Open { -brand-firefox } on your computer, visit <b>firefox.com/pair</b>, and follow the on-screen instructions to connect your mobile device.
+
+# v2: "Learn more" link below the mobile instructions; links to a Mozilla support article.
+pair-unsupported-learn-more-link-v2 = Learn more
+
+# v2: Fallback shown to a desktop Firefox user who somehow reaches /pair/unsupported.
+# Matches the legacy Backbone "Oops! Something went wrong." message.
+pair-unsupported-desktop-firefox-fallback-header-v2 = Oops! Something went wrong.
+pair-unsupported-desktop-firefox-fallback-message-v2 = Please close this tab and try again.
+
+## ServiceWelcome page
+## Shown to users after signup/signin for services like VPN
+service-welcome-signup-success-banner = { -product-mozilla-account } confirmed
+service-welcome-signin-success-banner = Signed in successfully!
+# In this context, "VPN" is a VPN service built into the Firefox browser, and generally isn't localized differently than "VPN"
+service-welcome-vpn-heading = Next: Turn on VPN
+service-welcome-vpn-description = One more step to boost your browser’s privacy. Go to the open panel and turn it on.
+
 ## SetPassword page
 ## Third party auth users that do not have a password set yet are prompted for a
 # password to complete their sign-in when they want to login to a service requiring it.
@@ -1703,6 +1918,10 @@ pair-unsupported-message = Did you use the system camera? You must pair from wit
 set-password-heading-v2 = Create password to sync
 # "This" refers to the heading, "Create password to sync"
 set-password-info-v2 = This encrypts your data. It needs to be different from your { -brand-google } or { -brand-apple } account password.
+
+## SetPassword page for passwordless flow
+## Users who signed in via passwordless OTP and need to create a password for Sync
+set-password-passwordless-info = This password encrypts your synced data and keeps it secure.
 
 ## ThirdPartyAuthCallback Page
 ## This page is called after a user completes the third party authentication flow from Google or Apple.
@@ -1929,6 +2148,69 @@ signin-bounced-message = The confirmation email we sent to { $email } was return
 signin-bounced-help = If this is a valid email address, <linkExternal>let us know</linkExternal> and we can help unlock your account.
 signin-bounced-create-new-account = No longer own that email? Create a new account
 back = Back
+
+## SigninPasskeyFallback page
+## Users who authenticate with a passkey to access Sync must also enter their password.
+
+signin-passkey-fallback-header = Finish sign-in
+signin-passkey-fallback-heading = Enter your password to sync
+signin-passkey-fallback-body = To keep your data safe, you need to enter your password when you use this passkey.
+signin-passkey-fallback-password-label = Password
+signin-passkey-fallback-go-to-settings = Go to settings
+signin-passkey-fallback-continue = Continue
+
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+## SigninPasswordlessCode page
+## Users are prompted to enter a code sent to their email for passwordless authentication.
+
+signin-passwordless-code-heading = Enter confirmation code
+
+signin-passwordless-code-subheading = Sign-in only takes a single step when you use this code. 
+
+# This string is used to show a notification to the user for them to enter
+# email confirmation code to update their multi-factor-authentication-protected
+# account settings
+# Variables:
+#   email (String) - the user's email
+#   expirationMinutes (Number) - the expiration time in minutes
+signin-passwordless-code-instruction = { $expirationMinutes ->
+    [one] Enter the code that was sent to <email>{ $email }</email> within { $expirationMinutes } minute.
+    *[other] Enter the code that was sent to <email>{ $email }</email> within { $expirationMinutes } minutes.
+  }
+
+signin-passwordless-code-input-label-v2 = Enter 6-digit code
+
+signin-passwordless-code-confirm-button = Confirm
+
+signin-passwordless-code-required-error = Confirmation code required
+
+signin-passwordless-code-expired = Code expired?
+
+# { $seconds } - countdown timer showing seconds until user can request a new code
+signin-passwordless-code-resend-countdown = { $seconds ->
+    [one] Email new code in { $seconds } second
+    *[other] Email new code in { $seconds } seconds 
+  } 
+
+signin-passwordless-code-resend-link = Email new code.
+
+signin-passwordless-code-resend-error = Something went wrong. A new code could not be sent.
+
+signin-passwordless-code-other-account-link = Use a different account
+
+## SignupPasswordlessCode page
+## Users are prompted to enter a code sent to their email to create a new account without a password.
+
+signup-passwordless-code-subheading = Sign-up only takes a single step when you use this code. 
+
+## Error messages
+
+# Shown when a user with 2FA enabled tries to use passwordless flow
+# They are redirected to password signin instead
+signin-passwordless-totp-required = Two-step authentication is enabled on your account. Please sign in with your password.
 
 ## SigninPushCode page
 ## This page is used to send a push notification to the user's device for two-factor authentication (2FA).
