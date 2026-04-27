@@ -31,6 +31,8 @@ upgrade-page-payment-information = Payment Information
 # $nextInvoiceDate (number) - The date of the next invoice
 upgrade-page-acknowledgment =  Your plan will change immediately, and you’ll be charged a prorated amount today for the rest of this billing cycle. Starting { $nextInvoiceDate } you’ll be charged the full amount.
 
+upgrade-page-acknowledgment-from-trial = By upgrading, your active free trial will end immediately and you will be charged for your new plan today.
+
 ## Authentication Error page
 
 auth-error-page-title = We Couldn’t Sign You In
@@ -64,6 +66,7 @@ checkout-error-contact-support = Please contact support so we can help you.
 cart-error-currency-not-determined = We were unable to determine the currency for this purchase, please try again.
 checkout-processing-general-error = An unexpected error has occurred while processing your payment, please try again.
 cart-total-mismatch-error = The invoice amount has changed. Please try again.
+cart-free-trial-mismatch-error = Your free trial eligibility has changed. Please try again.
 
 ## Error pages - Payment method failure messages
 intent-card-error = Your transaction could not be processed. Please verify your credit card information and try again.
@@ -74,6 +77,7 @@ intent-payment-error-generic = An unexpected error has occurred while processing
 intent-payment-error-insufficient-funds = It looks like your card has insufficient funds. Try another card.
 general-paypal-error = An unexpected error has occurred while processing your payment, please try again.
 paypal-active-subscription-no-billing-agreement-error = It looks like there was a problem billing your { -brand-paypal } account. Please re-enable automatic payments for your subscription.
+new-account-prepaid-card-free-trial-not-allowed = Prepaid cards cannot be used to start a free trial on new accounts. Please try a different payment method.
 
 ## Processing page and Needs Input page - /checkout and /upgrade
 ## Common strings used in multiple pages
@@ -114,11 +118,6 @@ churn-cancel-flow-error-offer-expired-title = This offer has expired
 churn-cancel-flow-error-offer-expired-message = There are currently no discounts available for this subscription. You can continue with cancellation if you’d like.
 churn-cancel-flow-error-button-continue-to-cancel = Continue to cancel
 churn-cancel-flow-error-page-button-back-to-subscriptions = Back to subscriptions
-churn-cancel-flow-error-already-canceling-title = Your subscription is set to end
-# $productName (String) - The name of the product to create subscription, e.g. Mozilla VPN
-# $currentPeriodEnd (Date) - The end date of the subscription's current billing period (e.g., September, 8, 2025)
-churn-cancel-flow-error-already-canceling-message = You’ll continue to have access to { $productName } until { $currentPeriodEnd }.
-churn-cancel-flow-error-page-button-keep-subscription = Keep subscription
 
 ##
 
@@ -130,32 +129,32 @@ not-found-loyalty-discount-button-back-to-subscriptions = Back to subscriptions
 
 ##
 
-## InterstitialOffer
-interstitial-offer-button-cancel-subscription = Continue to cancel
-
-## Daily/Weekly/Monthly refers to the user's current subscription interval
-interstitial-offer-button-keep-current-interval-daily = Keep daily subscription
-interstitial-offer-button-keep-current-interval-weekly = Keep weekly subscription
-interstitial-offer-button-keep-current-interval-monthly = Keep monthly subscription
-interstitial-offer-button-keep-current-interval-halfyearly = Keep six-month subscription
-
 ## Error page
 interstitial-offer-error-subscription-not-found-heading = We couldn’t find an active subscription
 interstitial-offer-error-subscription-not-found-message = It looks like this subscription may no longer be active.
+
+interstitial-offer-error-customer-mismatch-heading = This subscription is not associated with your account
+interstitial-offer-error-customer-mismatch-message = Make sure you are signed in with the correct account, or contact Support if you need help.
 
 interstitial-offer-error-general-heading = Offer isn’t available
 interstitial-offer-error-general-message = It looks like this offer is not available at this time.
 
 interstitial-offer-error-button-back-to-subscriptions = Back to subscriptions
 interstitial-offer-error-button-cancel-subscription = Continue to cancel
+interstitial-offer-error-button-sign-in = Sign in
+interstitial-offer-error-button-contact-support = Contact Support
 
 ## Page - Subscription Management
 
 subscription-management-page-banner-warning-title-no-payment-method = No payment method added
 subscription-management-page-banner-warning-link-no-payment-method = Add a payment method
 subscription-management-subscriptions-heading = Subscriptions
+subscription-management-free-trial-heading = Free trials
+subscription-management-your-free-trials-aria = Your free trials
+
 # Heading for mobile only quick links menu
 subscription-management-jump-to-heading = Jump to
+subscription-management-nav-free-trials = Free trials
 subscription-management-nav-payment-details = Payment details
 subscription-management-nav-active-subscriptions = Active subscriptions
 subscription-management-payment-details-heading = Payment details
@@ -212,6 +211,17 @@ page-not-found-back-button = Go Back
 
 alert-dialog-title = Alert dialog
 
+## Already Canceling
+
+already-canceling-title = Your subscription is set to end
+# $productName (String) - The name of the product to create subscription, e.g. Mozilla VPN
+# $date (Date) - Last day of product access
+already-canceling-message = You’ll continue to have access to { $productName } until { $date }.
+already-canceling-turn-back-on = You can turn your subscription back on anytime before it ends.
+already-canceling-button-back-to-subscriptions = Back to subscriptions
+
+##
+
 ## Navigation breadcrumbs
 # Link title - Account settings
 subscription-management-breadcrumb-account-home = Account Home
@@ -239,15 +249,16 @@ subscription-content-cancel-access-message = Cancel my access and my saved infor
 ## $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 cancel-subscription-button-cancel-subscription = Cancel subscription
   .aria-label = Cancel your subscription to { $productName }
-cancel-subscription-button-stay-subscribed = Stay subscribed
-  .aria-label = Stay subscribed to { $productName }
+cancel-subscription-button-keep-subscription = Keep subscription
 
 ##
 
 ## Component - Payment Consent Checkbox
 
 next-payment-confirm-with-legal-links-static-3 = I authorize { -brand-mozilla } to charge my payment method for the amount shown, according to <termsOfServiceLink>Terms of Service</termsOfServiceLink> and <privacyNoticeLink>Privacy Notice</privacyNoticeLink>, until I cancel my subscription.
-
+## $endDate (Date) - The end date of the free trial
+checkbox-payment-required-no-charge = A payment method is required to start your free trial. You will not be charged until { $endDate }.
+checkbox-confirm-free-trial-with-legal-links = I authorize { -brand-mozilla } to charge my payment method for the amount shown after the free trial ends on { $endDate }, according to the <termsOfServiceLink>Terms of Service</termsOfServiceLink> and <privacyNoticeLink>Privacy Notice</privacyNoticeLink>, until I cancel my subscription.
 next-payment-confirm-checkbox-error = You need to complete this before moving forward
 
 ## Checkout Form
@@ -268,7 +279,7 @@ churn-cancel-flow-action-error = An unexpected error occurred. Please try again.
 # $discountPercent (Number) - The discount amount between 1 and 100 as an integer (e.g, 'Stay subscribed and save 10%', discountPercent = 10)
 churn-cancel-flow-button-stay-subscribed-and-save-discount = Stay subscribed and save { $discountPercent }%
 churn-cancel-flow-button-stay-subscribed-and-save = Stay subscribed and save
-churn-cancel-flow-button-continue-to-cancel = Continue to cancel
+churn-cancel-flow-button-cancel-subscription = Cancel subscription
 churn-cancel-flow-link-terms-and-restrictions = Limited terms and restrictions apply
 churn-cancel-flow-discount-already-applied-title = Discount code already applied
 # $productName (String) - The name of the product to create subscription, e.g. Mozilla VPN
@@ -278,6 +289,14 @@ churn-cancel-flow-button-contact-support = Contact Support
 ## $productName (String) - The name of the product to create subscription, e.g. Mozilla VPN
 churn-cancel-flow-subscription-active-title = Your { $productName } subscription is active
 churn-cancel-flow-button-go-to-product-page = Go to { $productName }
+# The sentence before this informs the customer that they will save a discount on their next bill (e.g. You will save 10% on your next charge of $12 to your PayPal payment method on March 6, 2026.)
+churn-cancel-flow-after = After that, your subscription will automatically renew at the standard fee, unless you cancel.
+churn-cancel-flow-cancel-success-title =  We’re sorry to see you go
+# $productName (String) - The name of the product to create subscription, e.g. Mozilla VPN
+# $date (Date) - Last day of product access
+churn-cancel-flow-cancel-success-dialog-msg = Your { $productName } subscription has been cancelled. You will still have access to { $productName } until { $date }.
+churn-cancel-flow-cancel-turn-back-on = You can turn your subscription back on anytime before it ends.
+churn-cancel-flow-cancel-success-dialog-aside = Have questions? Visit <LinkExternal>{ -brand-mozilla } Support</LinkExternal>.
 
 ##
 
@@ -300,6 +319,8 @@ churn-stay-subscribed-thanks-valued-subscriber = Thanks for being a valued subsc
 churn-stay-subscribed-button-go-to-product-page = Go to { $productName }
 churn-stay-subscribed-button-go-to-subscriptions = Go to Subscriptions
 churn-stay-subscribed-button-stay-subscribed = Stay subscribed
+# The sentence before this informs the customer that they will save a discount on their next bill (e.g. You will save 10% on your next charge of $12 to your PayPal payment method on March 6, 2026.)
+churn-stay-subscribed-after = After that, your subscription will automatically renew at the standard fee, unless you cancel.
 
 ##
 
@@ -316,6 +337,61 @@ next-coupon-promo-code-applied = Promo Code Applied
 
 next-coupon-remove = Remove
 next-coupon-submit = Apply
+
+## FreeTrialContent
+
+## $amount (Number) - The charge amount excluding tax. It will be formatted as currency.
+## $date (Date) - The date the free trial ends or expires (e.g., September 8, 2026)
+## $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
+## $tax (Number) - The tax amount. It will be formatted as currency.
+
+free-trial-content-trial-expires = Your free trial expires on { $date }.
+free-trial-content-trial-cancelled = Your free trial has been cancelled.
+
+# Charge info strings - with tax, per interval
+
+free-trial-content-charge-info-with-tax-day = You will be charged { $amount } + { $tax } tax per day after the free trial ends on { $date }.
+free-trial-content-charge-info-with-tax-week = You will be charged { $amount } + { $tax } tax per week after the free trial ends on { $date }.
+free-trial-content-charge-info-with-tax-month = You will be charged { $amount } + { $tax } tax per month after the free trial ends on { $date }.
+free-trial-content-charge-info-with-tax-halfyear = You will be charged { $amount } + { $tax } tax every six months after the free trial ends on { $date }.
+free-trial-content-charge-info-with-tax-year = You will be charged { $amount } + { $tax } tax per year after the free trial ends on { $date }.
+free-trial-content-charge-info-with-tax-default = You will be charged { $amount } + { $tax } tax after the free trial ends on { $date }.
+
+# Charge info strings - no tax, per interval
+
+free-trial-content-charge-info-no-tax-day = You will be charged { $amount } per day after the free trial ends on { $date }.
+free-trial-content-charge-info-no-tax-week = You will be charged { $amount } per week after the free trial ends on { $date }.
+free-trial-content-charge-info-no-tax-month = You will be charged { $amount } per month after the free trial ends on { $date }.
+free-trial-content-charge-info-no-tax-halfyear = You will be charged { $amount } every six months after the free trial ends on { $date }.
+free-trial-content-charge-info-no-tax-year = You will be charged { $amount } per year after the free trial ends on { $date }.
+free-trial-content-charge-info-no-tax-default = You will be charged { $amount } after the free trial ends on { $date }.
+
+free-trial-content-trial-ends = Your free trial ends on { $date }. Update your payment method to keep access after your free trial.
+free-trial-content-trial-active = Your free trial is active.
+free-trial-content-action-error = An unexpected error occurred. Please try again.
+
+free-trial-content-button-resume-trial = Resume trial
+free-trial-content-button-resume-trial-aria = Resume trial for { $productName }
+free-trial-content-button-cancel-trial = Cancel trial
+free-trial-content-button-cancel-trial-aria = Cancel trial for { $productName }
+
+## $billedOnDate (Date) - The date of the last bill (e.g., July 20, 2025)
+## $invoiceTotal (Number) - The invoice total amount excluding tax. It will be formatted as currency.
+## $taxDue (Number) - The tax amount. It will be formatted as currency.
+
+free-trial-content-last-bill = Last bill • { $billedOnDate }
+free-trial-content-last-bill-with-tax = { $invoiceTotal } + { $taxDue } tax
+free-trial-content-last-bill-no-tax = { $invoiceTotal }
+
+##
+
+free-trial-content-link-view-invoice = View invoice
+# $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
+free-trial-content-link-view-invoice-aria = View invoice for { $productName }
+# $date (Date) - The date the free trial ended (e.g., January 16, 2026)
+free-trial-content-payment-failed = Your free trial ended on <bold>{ $date }</bold>. We were unable to process your payment to start your subscription. Please update your payment method to activate your subscription and restore access to your services.
+free-trial-content-payment-failed-no-date = We were unable to process your payment to start your subscription. Please update your payment method to activate your subscription and restore access to your services.
+free-trial-content-button-update-payment = Update payment method
 
 # Component - Header
 
@@ -350,6 +426,28 @@ payments-header-avatar-icon =
 payments-header-avatar-expanded-signed-in-as = Signed in as
 payments-header-avatar-expanded-sign-out = Sign out
 
+## Interstitial Offer
+
+interstitial-offer-success-cancel-title = We’re sorry to see you go
+# $productName (String) - The name of the product to create subscription, e.g. Mozilla VPN
+# $date (Date) - Last day of product access
+interstitial-offer-cancel-success-dialog-msg = Your { $productName } subscription has been cancelled. You will still have access to { $productName } until { $date }.
+interstitial-offer-turn-back-on = You can turn your subscription back on anytime before it ends.
+interstitial-offer-cancel-success-dialog-aside = Have questions? Visit <LinkExternal>{ -brand-mozilla } Support</LinkExternal>.
+interstitial-offer-button-back-to-subscriptions = Back to subscriptions
+interstitial-offer-action-error = An unexpected error occurred. Please try again.
+interstitial-offer-cancel-subscription-button = Cancel subscription
+
+## Daily/Weekly/Monthly refers to the user's current subscription interval
+
+interstitial-offer-button-keep-current-interval-daily = Keep daily subscription
+interstitial-offer-button-keep-current-interval-weekly = Keep weekly subscription
+interstitial-offer-button-keep-current-interval-halfyearly = Keep six-month subscription
+interstitial-offer-button-keep-current-interval-monthly = Keep monthly subscription
+interstitial-offer-button-keep-subscription = Keep subscription
+
+##
+
 payments-client-loading-spinner =
     .aria-label = Loading…
     .alt = Loading…
@@ -382,6 +480,41 @@ purchase-details-credit-applied-label = Credit applied
 purchase-details-total-due-label = Total due
 next-plan-details-hide-button = Hide details
 next-plan-details-show-button = Show details
+
+## $trialDayLength (Number) - The number of days in the free trial
+
+free-trial-start-title =  { $trialDayLength ->
+  *[other] Start your { $trialDayLength }-day free trial
+}
+free-trial-success-title = { $trialDayLength ->
+  *[other] Your { $trialDayLength }-day free trial has started
+}
+
+## $firstPrice (String) - The total price of the first charge for the subscription after the free trial ends
+## $endDate (String) - The date the free trial ends
+
+free-trial-start-message-daily = No payment required today. You will be charged { $firstPrice }/day after the free trial ends on { $endDate }.
+free-trial-start-message-weekly = No payment required today. You will be charged { $firstPrice }/week after the free trial ends on { $endDate }.
+free-trial-start-message-monthly = No payment required today. You will be charged { $firstPrice }/month after the free trial ends on { $endDate }.
+free-trial-start-message-halfyearly = No payment required today. You will be charged { $firstPrice }/6 months after the free trial ends on { $endDate }.
+free-trial-start-message-yearly = No payment required today. You will be charged { $firstPrice }/year after the free trial ends on { $endDate }.
+
+##
+
+# $endDate (String) - The date of the first charge after the free trial ends
+free-trial-first-charge-title = First charge: { $endDate }
+
+## $firstPrice (String) - The total price of the first charge for the subscription after the free trial ends
+## $endDate (String) - The date of the first charge after the free trial ends
+
+free-trial-first-charge-message-daily = You will be billed { $firstPrice } on { $endDate }, then daily thereafter until you cancel.
+free-trial-first-charge-message-weekly = You will be billed { $firstPrice } on { $endDate }, then weekly thereafter until you cancel.
+free-trial-first-charge-message-monthly = You will be billed { $firstPrice } on { $endDate }, then monthly thereafter until you cancel.
+free-trial-first-charge-message-halfyearly = You will be billed { $firstPrice } on { $endDate }, then every 6 months thereafter until you cancel.
+free-trial-first-charge-message-yearly = You will be billed { $firstPrice } on { $endDate }, then yearly thereafter until you cancel.
+
+##
+
 next-coupon-success = Your plan will automatically renew at the list price.
 # $couponDurationDate (Date) - The date at which the coupon is no longer valid, and the subscription is billed the list price.
 next-coupon-success-repeating = Your plan will automatically renew after { $couponDurationDate } at the list price.
@@ -492,6 +625,9 @@ churn-error-page-message-discount-already-applied = This discount was applied to
 churn-error-page-button-manage-subscriptions = Manage subscriptions
 churn-error-page-button-contact-support = Contact Support
 churn-error-page-button-try-again = Try again
+churn-error-page-title-customer-mismatch = Coupon can’t be redeemed
+churn-error-page-message-customer-mismatch = This coupon was issued for a different subscription and can only be redeemed by the original recipient.
+churn-error-page-button-sign-in = Sign in
 churn-error-page-title-general-error = There was an issue with renewing your subscription
 churn-error-page-message-general-error = Contact support or try again.
 # $productName (String) - The name of the product associated with the subscription.
